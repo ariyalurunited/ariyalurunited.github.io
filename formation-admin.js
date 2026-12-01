@@ -286,10 +286,9 @@
     target.appendChild(message);
   }
 
-  function setFormationVisibility(isVisible) {
-    formationSection.hidden = !isVisible;
-    if (formationNavLink) formationNavLink.hidden = !isVisible;
-    if (isVisible) formationSection.classList.add("is-visible");
+  function setFormationVisibility() {
+    formationSection.hidden = true;
+    if (formationNavLink) formationNavLink.hidden = true;
   }
 
   function setDownloadAvailability(isAvailable) {

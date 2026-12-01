@@ -50,7 +50,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;isolation:isolate;padding:120px 20px 110px}
 .bg{position:absolute;inset:-8% 0;z-index:-3;will-change:transform}
 .bg i{display:block;position:absolute;inset:0;background:#1a1a1c url("IMG_2701.JPG") center 35%/cover no-repeat;
-  animation:zoom 22s ease-out forwards;filter:grayscale(.35) contrast(1.08) brightness(.8)}
+  animation:zoom 22s ease-out forwards;filter:grayscale(.35) contrast(1.08) brightness(.8);transition:opacity 1.2s ease}
+.bg i.changing{opacity:0}
 @keyframes zoom{from{transform:scale(1.18)}to{transform:scale(1.02)}}
 .shade{position:absolute;inset:0;z-index:-2;
   background:
@@ -58,9 +59,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
    radial-gradient(90% 70% at 50% 45%,rgba(10,10,11,.35),rgba(10,10,11,.92) 85%),
    linear-gradient(180deg,rgba(10,10,11,.55),rgba(10,10,11,.2) 40%,var(--bg))}
 .beam{position:absolute;top:-10%;width:34%;height:80%;z-index:-1;opacity:.18;mix-blend-mode:screen;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,240,200,.16),transparent 75%);filter:blur(24px);animation:sway 26s ease-in-out infinite alternate}
+  background:linear-gradient(180deg,rgba(255,240,200,.16),transparent 75%);filter:blur(24px);animation:sway 36s ease-in-out infinite alternate}
 .beam.a{left:6%;clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);transform-origin:50% 0;--r:6deg}
-.beam.b{right:6%;clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);transform-origin:50% 0;--r:-6deg;animation-delay:-13s}
+.beam.b{right:6%;clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);transform-origin:50% 0;--r:-6deg;animation-delay:-18s}
 @keyframes sway{from{transform:rotate(calc(var(--r)*-1))}to{transform:rotate(var(--r))}}
 
 /* decorative lines */
@@ -70,8 +71,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .vline.r{left:auto;right:clamp(16px,5vw,72px)}
 @keyframes draw{to{transform:scaleX(1)}}
 
-.inner{position:relative;max-width:1100px}
-.crest{width:clamp(92px,13vw,150px);height:auto;margin:0 auto 22px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
+.inner{position:relative;width:min(100%,1100px)}
+.crest{display:block;width:clamp(92px,13vw,150px);height:auto;margin:0 auto 22px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
 .badge{display:inline-flex;gap:14px;align-items:center;font:600 14px var(--cond);letter-spacing:.28em;text-transform:uppercase;color:var(--accent-2);margin-bottom:18px}
 .badge::before,.badge::after{content:"";width:34px;height:1px;background:var(--accent-2)}
 h1{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.01em;font-size:clamp(56px,13vw,190px)}
@@ -134,12 +135,17 @@ h1 .ln:nth-child(2) span{animation-delay:.52s;color:transparent;-webkit-text-str
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}}
 .pc{position:relative;aspect-ratio:3/4;border:1px solid var(--line);background:linear-gradient(160deg,#1b1b1e,#0d0d0f 70%);overflow:hidden;cursor:pointer;text-align:left;color:var(--ink);padding:16px;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .35s,border-color .35s;animation:up .5s both}
-.pc::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 50% at 70% 0%,rgba(240,179,35,.14),transparent 70%);transition:transform .6s}
-.pc::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:30%;background:var(--accent);transition:width .4s}
+.pc::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(70% 50% at 70% 0%,rgba(240,179,35,.14),transparent 70%);transition:transform .6s}
+.pc.has-photo::before{background:linear-gradient(180deg,rgba(5,5,6,.02) 8%,rgba(5,5,6,.12) 38%,rgba(5,5,6,.96) 90%),linear-gradient(90deg,rgba(5,5,6,.14),transparent 60%)}
+.pc::after{content:"";position:absolute;z-index:3;left:0;bottom:0;height:3px;width:30%;background:var(--accent);transition:width .4s}
 .pc:hover{transform:translateY(-6px);border-color:rgba(214,33,43,.7)}.pc:hover::after{width:100%}.pc:hover::before{transform:translateX(-12%)}
-.pc .no{position:absolute;top:2px;right:10px;font:400 clamp(80px,11vw,140px)/1 var(--display);color:rgba(255,255,255,.08);transition:transform .5s,color .4s}
+.pc .no{position:absolute;z-index:2;top:2px;right:10px;font:400 clamp(80px,11vw,140px)/1 var(--display);color:rgba(255,255,255,.08);transition:transform .5s,color .4s}
 .pc:hover .no{transform:scale(1.1);color:rgba(255,255,255,.16)}
-.pc img{position:absolute;top:14px;left:14px;width:30px;opacity:.85}
+.pc .portrait{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 27%;opacity:.9;filter:grayscale(.22) contrast(1.08);transition:transform .6s,filter .5s}
+.pc:hover .portrait,.pc:focus-visible .portrait{transform:scale(1.04);filter:grayscale(.04) contrast(1.08)}
+.pc .team-crest{position:absolute;z-index:2;top:14px;left:14px;width:30px;opacity:.95}
+.pc.has-photo .no{color:rgba(255,255,255,.2);text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.pc h3,.pc .ps,.pc .vp{z-index:2}
 .pc h3{position:relative;font:400 clamp(24px,2.6vw,32px)/1 var(--display);text-transform:uppercase}
 .pc .ps{position:relative;display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .pc .ps b{font:600 12px var(--cond);letter-spacing:.14em;padding:3px 8px;background:rgba(255,255,255,.08);border-left:2px solid var(--accent)}
@@ -150,6 +156,7 @@ h1 .ln:nth-child(2) span{animation-delay:.52s;color:transparent;-webkit-text-str
 .md.o{display:grid;animation:up .3s both}
 .pm{position:relative;width:min(900px,100%);max-height:calc(100vh - 40px);min-height:320px;overflow:auto;border:1px solid var(--line);background:linear-gradient(150deg,#1c1c1f,#0a0a0b);padding:clamp(24px,5vw,56px)}
 .pm .big{position:absolute;right:-10px;top:-30px;font:400 clamp(180px,34vw,380px)/1 var(--display);color:rgba(214,33,43,.18)}
+.pm .player-portrait{display:block;position:relative;width:min(100%,520px);height:auto;border:1px solid rgba(240,179,35,.55);border-left:4px solid var(--accent);border-radius:0;margin:0 0 20px;filter:grayscale(.12) contrast(1.04);box-shadow:0 10px 28px rgba(0,0,0,.5)}
 .pm h3{position:relative;font:400 clamp(44px,8vw,96px)/1 var(--display);text-transform:uppercase;margin:8px 0 18px}
 .pm dl{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-top:20px;border-top:1px solid var(--line);padding-top:20px}
 .pm dt{font:600 12px var(--cond);letter-spacing:.24em;color:var(--muted)}.pm dd{font:600 22px var(--cond);letter-spacing:.06em}
@@ -264,7 +271,6 @@ footer{border-top:2px solid var(--accent);padding:50px clamp(20px,6vw,96px) 30px
     <li><a class="l" href="#matches">Matches</a></li>
     <li><a class="l" href="#history">History</a></li>
     <li><a class="l" href="#gallery">Gallery</a></li>
-    <li><a class="l" id="formation-nav-link" href="#formation" hidden>Formation</a></li>
     <li><a class="l" href="#contact">Contact</a></li>
     <li><button class="admin-open-button" id="admin-open" type="button">Admin login</button></li>
   </ul>
@@ -392,6 +398,7 @@ footer{border-top:2px solid var(--accent);padding:50px clamp(20px,6vw,96px) 30px
   <form class="admin-login-form" id="admin-login-form">
    <label for="admin-email">Admin email<input id="admin-email" name="email" type="email" autocomplete="username" required></label>
    <label for="admin-password">Password<input id="admin-password" name="password" type="password" autocomplete="current-password" required></label>
+   <p class="admin-status" id="admin-setup-note" aria-live="polite">Demo credentials: admin@aufc.local / aufc-demo. This client-side demo stores changes only in this browser.</p>
    <button class="btn p" type="submit">Sign in <span>→</span></button>
   </form>
   <div class="admin-dashboard" id="admin-dashboard" hidden>
@@ -433,6 +440,36 @@ footer{border-top:2px solid var(--accent);padding:50px clamp(20px,6vw,96px) 30px
   }
   addEventListener('scroll',function(){ if(!ticking){ticking=true;requestAnimationFrame(onScroll)} },{passive:true});
   onScroll();
+  var heroImage=document.querySelector('.bg i');
+  if(!reduce&&heroImage){
+    var heroPhotos=['IMG_2701.JPG','IMG_2632.JPG','IMG_1083.jpg','images/623807990_18110661346643276_5860102607798465073_n.webp','images/IMG_20250628_075204_606.jpg','images/20250531_182441.jpg'];
+    var photoIndex=0,lastPhoto='IMG_2701.JPG';
+    function shuffleHeroPhotos(){
+      for(var i=heroPhotos.length-1;i>0;i--){
+        var j=Math.floor(Math.random()*(i+1)),temp=heroPhotos[i];
+        heroPhotos[i]=heroPhotos[j];heroPhotos[j]=temp;
+      }
+      if(heroPhotos[0]===lastPhoto){var first=heroPhotos[0];heroPhotos[0]=heroPhotos[1];heroPhotos[1]=first}
+    }
+    shuffleHeroPhotos();
+    window.setInterval(function(){
+      if(photoIndex>=heroPhotos.length){photoIndex=0;shuffleHeroPhotos()}
+      var photo=heroPhotos[photoIndex++],preload=new Image();
+      preload.onload=function(){
+        heroImage.classList.add('changing');
+        window.setTimeout(function(){
+          heroImage.style.backgroundImage='url("'+photo+'")';
+          heroImage.style.animation='none';
+          void heroImage.offsetWidth;
+          heroImage.style.animation='';
+          heroImage.classList.remove('changing');
+          lastPhoto=photo;
+        },1200);
+      };
+      preload.onerror=function(){console.error('Unable to load hero image: '+photo)};
+      preload.src=photo;
+    },9000);
+  }
   function setMenuOpen(open){
     var mobile=window.matchMedia('(max-width: 820px)').matches;
     open=Boolean(open&&mobile);
@@ -463,17 +500,19 @@ footer{border-top:2px solid var(--accent);padding:50px clamp(20px,6vw,96px) 30px
 (function(){
 var raw="10|Billu|CB,DMF;28|Hari|LWF,LMF,RWF;7|Vicky|RWF;11|Vashi|CMF;22|Ramana|LMF;19|Mithun|GK;30|Thiru|LWF,LWM;5|Sibi|CB,LB,RB,CDM,SS;21|Ash|LWF,LMF;12|Akash|RWF,AMF;23|Sivii|RB,RMF;6|Bharath|CMF;8|Yogesh|LB,LMF;20|Kavi|CF;66|Madhan|CB,RB;4|Bhava|CMF,DMF;29|Ajii|GK;25|Aadhi S|CB;1|Muhi|GK,CB;15|Dharan|LWF,CF,RWF;2|Ela|GK;9|Guru|LWF;13|Sanjay|CB,LB;18|Natarajan|CB;33|Udai|RMF,LMF;77|Dhanush|LW,RW;16|Afsal|RMF;14|Nithish|CM,LW,RW;3|Srini|CM,RW,CF;55|Vela|CM,DMF;41|Yuhun|LWF,CF,CMF;27|Samson|AMF,LM;53|Kavi|CF,RWF;88|Pravin|CB;47|Luya|DMF;26|Keerthi|CM;44|Hari|CMF,RWF";
 var fullNames={"1":"M. MUHILAN","2":"S. ELANCHEZHIYAN","3":"K. SRINIVASAN","4":"U. BHAVAGANESAR","5":"R SIBISARANATHAN","6":"K. BHARATH KUMAR","7":"V VIGNESHWARAN","8":"P.T. YOGESHWARAN","9":"S. GURU PRASATH","10":"R T BIRLA","11":"M S VASHISTAR","12":"S. AKASH","13":"A.B. SANJAY","14":"R.S. NITHISH","15":"K. YUTHISH DHARAN","16":"J. MOHAMAD AFSAL","18":"G. NATARAJAN","19":"S MITHUN","20":"S.S. KAVIBHARATHI","21":"R.S. ASHWATH","22":"S RAMANA","23":"P. SIVAKUMAR","25":"S. AADHITHYA VARMAN","26":"KEERTHI VARMAN","27":"P. DANIEL SAMSON","28":"E HARI KARAN","29":"V. RISHINTHAN","30":"THIRUMAVALAVAN","33":"R. UDAI KRISHNA","41":"J. YUHUN","44":"Harinath.M","47":"Luya Pravin","53":"K. KAVIYARASU","55":"ARUMUGAVELAN","66":"P. MADHAN KUMAR","77":"K. DHANUSH","88":"Pravin"};
+var playerPhotos={"10":"images/BIMLA.jpg"};
 var G={GK:["GK"],DEF:["CB","LB","RB","LWB","RWB"],MID:["DMF","CDM","CMF","CM","LMF","RMF","AMF","LM","RM","LWM"],FWD:["LWF","RWF","CF","SS","LW","RW"]};
 var P=raw.split(";").map(function(r){var a=r.split("|"),ps=a[2].split(",");
- return{id:"player-"+a[0],n:+a[0],name:a[1],fullName:fullNames[a[0]]||a[1],ps:ps,g:Object.keys(G).filter(function(k){return ps.some(function(p){return G[k].indexOf(p)>-1})})}}).sort(function(a,b){return a.n-b.n});
+ return{id:"player-"+a[0],n:+a[0],name:a[1],fullName:fullNames[a[0]]||a[1],ps:ps,photo:playerPhotos[a[0]]||"",g:Object.keys(G).filter(function(k){return ps.some(function(p){return G[k].indexOf(p)>-1})})}}).sort(function(a,b){return a.n-b.n});
 document.getElementById('cnt').textContent=P.length;
 var f="ALL",q="",view=[],cur=0,$=function(i){return document.getElementById(i)};
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 window.aufcRoster={
- getPlayers:function(){return P.map(function(p){return{id:p.id,full_name:p.fullName,jersey_name:p.name,jersey_number:p.n,positions:p.ps.join(", ")}})},
+ getPlayers:function(){return P.map(function(p){return{id:p.id,full_name:p.fullName,jersey_name:p.name,jersey_number:p.n,positions:p.ps.join(", "),image:p.photo||""}})},
  setPlayers:function(players){
   P=players.map(function(player){var positions=String(player.positions).split(",").map(function(position){return position.trim().toUpperCase()}).filter(Boolean);
-   return{id:String(player.id),n:Number(player.jersey_number),name:String(player.jersey_name),fullName:String(player.full_name),ps:positions,g:Object.keys(G).filter(function(k){return positions.some(function(position){return G[k].indexOf(position)>-1})})}
+   var number=String(player.jersey_number);
+   return{id:String(player.id),n:Number(number),name:String(player.jersey_name),fullName:String(player.full_name),ps:positions,photo:String(player.image||playerPhotos[number]||""),g:Object.keys(G).filter(function(k){return positions.some(function(position){return G[k].indexOf(position)>-1})})}
   }).sort(function(a,b){return a.n-b.n});
   document.getElementById('cnt').textContent=P.length;
   render();
@@ -482,7 +521,10 @@ window.aufcRoster={
 function render(){
  view=P.filter(function(p){return(f==="ALL"||p.g.indexOf(f)>-1)&&(!q||p.name.toLowerCase().indexOf(q)>-1||p.fullName.toLowerCase().indexOf(q)>-1||String(p.n).indexOf(q)>-1)});
  $('pc').textContent=view.length+" player"+(view.length===1?"":"s");
- $('sq').innerHTML=view.length?view.map(function(p,i){return'<button class="pc" type="button" style="animation-delay:'+Math.min(i*25,400)+'ms" data-i="'+i+'" aria-haspopup="dialog" aria-label="View profile of '+esc(p.fullName)+', jersey name '+esc(p.name)+', number '+p.n+'"><span class="no" aria-hidden="true">'+p.n+'</span><img src="aufc-logo.png" alt=""><h3>'+esc(p.name)+'</h3><span class="ps">'+p.ps.map(function(x){return'<b>'+x+'</b>'}).join("")+'</span><span class="vp" aria-hidden="true">VIEW PROFILE →</span></button>'}).join(""):'<div class="empty" role="status" style="grid-column:1/-1">No players match your search. Try another name, number, or position.</div>';
+ $('sq').innerHTML=view.length?view.map(function(p,i){
+  var portrait=p.photo?'<img class="portrait" src="'+esc(p.photo)+'" alt="" loading="lazy">':"";
+  return'<button class="pc'+(p.photo?' has-photo':'')+'" type="button" style="animation-delay:'+Math.min(i*25,400)+'ms" data-i="'+i+'" aria-haspopup="dialog" aria-label="View profile of '+esc(p.fullName)+', jersey name '+esc(p.name)+', number '+p.n+'"><span class="no" aria-hidden="true">'+p.n+'</span>'+portrait+'<img class="team-crest" src="aufc-logo.png" alt=""><h3>'+esc(p.name)+'</h3><span class="ps">'+p.ps.map(function(x){return'<b>'+x+'</b>'}).join("")+'</span><span class="vp" aria-hidden="true">VIEW PROFILE →</span></button>'
+ }).join(""):'<div class="empty" role="status" style="grid-column:1/-1">No players match your search. Try another name, number, or position.</div>';
 }
 document.querySelectorAll('#flt .chip').forEach(function(b){b.type='button';b.setAttribute('aria-pressed',String(b.dataset.f==='ALL'));b.onclick=function(){document.querySelectorAll('#flt .chip').forEach(function(c){c.classList.toggle('on',c===b);c.setAttribute('aria-pressed',String(c===b))});f=b.dataset.f;render()}});
 $('q').oninput=function(){q=this.value.trim().toLowerCase();render()};
@@ -496,8 +538,8 @@ function closeModal(){
  var modal=activeModal;activeModal=null;modal.classList.remove('o');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';
  if(lastFocus&&lastFocus.isConnected)lastFocus.focus();else if(focusFallback)focusFallback.focus();
 }
-function show(i){cur=(i+view.length)%view.length;var p=view[cur];
- $('pmb').innerHTML='<button class="mb cl" type="button" data-x aria-label="Close player profile">×</button><button class="mb pv" type="button" id="pp" aria-label="Previous player">‹</button><button class="mb nx" type="button" id="pn" aria-label="Next player">›</button><div class="big" aria-hidden="true">'+p.n+'</div><img src="aufc-logo.png" alt="" style="height:54px;position:relative"><h3 id="profile-name">'+esc(p.name)+'</h3><dl><div><dt>FULL NAME</dt><dd>'+esc(p.fullName)+'</dd></div><div><dt>JERSEY NUMBER</dt><dd>#'+p.n+'</dd></div><div><dt>JERSEY NAME</dt><dd>'+esc(p.name.toUpperCase())+'</dd></div><div><dt>POSITIONS</dt><dd>'+p.ps.join(" · ")+'</dd></div></dl><small>Ariyalur United FC · Squad list. Personal biographies will be added when confirmed by the club.</small>';
+function show(i){cur=(i+view.length)%view.length;var p=view[cur],profileImage=p.photo?'<img class="player-portrait" src="'+esc(p.photo)+'" alt="'+esc(p.name)+' portrait">':'<img src="aufc-logo.png" alt="" style="height:54px;position:relative">';
+ $('pmb').innerHTML='<button class="mb cl" type="button" data-x aria-label="Close player profile">×</button><button class="mb pv" type="button" id="pp" aria-label="Previous player">‹</button><button class="mb nx" type="button" id="pn" aria-label="Next player">›</button><div class="big" aria-hidden="true">'+p.n+'</div><h3 id="profile-name">'+esc(p.name)+'</h3>'+profileImage+'<dl><div><dt>FULL NAME</dt><dd>'+esc(p.fullName)+'</dd></div><div><dt>JERSEY NUMBER</dt><dd>#'+p.n+'</dd></div><div><dt>JERSEY NAME</dt><dd>'+esc(p.name.toUpperCase())+'</dd></div><div><dt>POSITIONS</dt><dd>'+p.ps.join(" · ")+'</dd></div></dl><small>Ariyalur United FC · Squad list. Personal biographies will be added when confirmed by the club.</small>';
  $('pmb').setAttribute('aria-labelledby','profile-name');
  $('pp').onclick=function(){show(cur-1);$('pp').focus()};$('pn').onclick=function(){show(cur+1);$('pn').focus()};
  if(activeModal!==$('pm'))openModal($('pm'),$('pmb').querySelector('[data-x]'),$('q'));else $('pmb').querySelector('[data-x]').focus();

@@ -182,6 +182,45 @@ form.f{display:grid;gap:14px}.f label{font:600 13px var(--cond);letter-spacing:.
 .contact-copy span{color:var(--ink);font-size:14px;overflow-wrap:anywhere}
 .contact-arrow{color:var(--accent-2);font-size:18px;text-align:right}
 .contact-location{color:var(--muted);font-size:14px}
+.admin-open-button,.utility-button{padding:10px 16px;border:1px solid rgba(255,255,255,.2);background:#171719;color:var(--ink);font:600 14px var(--cond);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;clip-path:polygon(var(--cut-corner) 0,100% 0,100% calc(100% - var(--cut-corner)),calc(100% - var(--cut-corner)) 100%,0 100%,0 var(--cut-corner));transition:background .2s,border-color .2s,transform .2s}
+.admin-open-button{border-color:rgba(240,179,35,.6);background:linear-gradient(110deg,#8b1720,#53141b);white-space:nowrap}
+.admin-open-button:hover,.utility-button:not(:disabled):hover{background:#a51d27;border-color:var(--accent-2);transform:translateY(-2px)}
+.utility-button:disabled{opacity:.5;cursor:not-allowed}
+.admin-modal{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:20px;background:rgba(5,5,6,.92);overflow-y:auto}
+.admin-modal[hidden]{display:none}
+.formation-preview-modal{z-index:120}
+.admin-dialog{position:relative;width:min(1100px,100%);max-height:92vh;overflow:auto;padding:clamp(22px,4vw,48px);border:1px solid var(--line);background:linear-gradient(150deg,#1c1c1f,#0a0a0b)}
+.formation-preview-dialog{width:min(850px,100%)}
+.admin-title{margin:8px 48px 12px 0;font:400 clamp(36px,6vw,64px)/1 var(--display);text-transform:uppercase}
+.admin-close{position:absolute;top:14px;right:14px;width:42px;height:42px;border:1px solid var(--line);background:#171719;color:var(--ink);font-size:24px;cursor:pointer;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.admin-login-form{display:grid;gap:14px;width:min(480px,100%);margin-top:22px}
+.admin-login-form label,.formation-choice-label{display:grid;gap:6px;color:var(--muted);font:600 13px var(--cond);letter-spacing:.12em;text-transform:uppercase}
+.admin-login-form input,.admin-player-table input,.admin-formation-editor select{width:100%;padding:11px 12px;border:1px solid var(--line);background:#17171a;color:var(--ink);font:15px var(--body)}
+.admin-login-form .btn{width:max-content;margin-top:8px}
+.admin-dashboard[hidden],.admin-login-form[hidden]{display:none}
+.admin-status,.formation-status{min-height:1.5em;margin-top:12px;color:var(--muted);font-size:13px;line-height:1.6}
+.admin-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0}
+.admin-table-wrap{overflow:auto}
+.admin-player-table{width:100%;min-width:760px;border-collapse:collapse}
+.admin-player-table th,.admin-player-table td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.admin-player-table th{color:var(--accent-2);font:600 12px var(--cond);letter-spacing:.1em;text-transform:uppercase}
+.admin-player-table input[name="full_name"],.admin-player-table input[name="positions"]{min-width:150px}
+.admin-player-table input[name="jersey_number"]{min-width:72px}
+.admin-remove{padding:8px 10px;border:1px solid rgba(214,33,43,.5);background:#321417;color:var(--ink);font:600 12px var(--cond);letter-spacing:.08em;cursor:pointer;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}
+.admin-remove:hover{background:#84202a}
+.admin-formation-editor{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.admin-formation-editor h3,.formation-tools h3{margin-bottom:12px;color:var(--accent-2);font:400 28px var(--display);text-transform:uppercase}
+.admin-formation-editor>select{margin-top:8px}
+.formation-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.formation-slot{display:grid;grid-template-columns:66px minmax(0,1fr);align-items:center;gap:10px;color:var(--muted);font:600 12px var(--cond);letter-spacing:.08em}
+.formation-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(240px,.9fr);gap:24px;align-items:start}
+.formation-board{min-width:0;padding:14px;background:linear-gradient(145deg,#0d503d,#082c25);border:1px solid rgba(255,255,255,.2)}
+.formation-board svg{display:block;width:100%;height:auto;max-height:760px}
+.formation-public-status{padding:18px;border:1px dashed var(--line);color:var(--muted)}
+.formation-tools{padding:22px;border:1px solid var(--line);background:#111113}
+.formation-tools p{margin:12px 0;color:var(--muted);font-size:14px}
+.formation-preview-board{width:min(100%,520px);margin:18px auto 0;padding:10px}
+.formation-status{padding-top:10px}
 footer{border-top:2px solid var(--accent);padding:50px clamp(20px,6vw,96px) 30px;background:#060607}
 .fg{display:flex;gap:40px;flex-wrap:wrap;justify-content:space-between;max-width:1200px;margin:0 auto 30px}
 .fg img{height:64px}.fg p{color:var(--muted);font-size:14px;max-width:34ch;margin-top:10px}
@@ -205,6 +244,10 @@ footer{border-top:2px solid var(--accent);padding:50px clamp(20px,6vw,96px) 30px
   .pm dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .lb figure{max-width:100%}
   .lb img{max-width:100%;max-height:70vh;object-fit:contain}
+  .formation-slots{grid-template-columns:1fr}
+  .admin-dialog{padding:56px 18px 22px}
+  .admin-close{top:10px;right:10px}
+  .formation-layout{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -221,7 +264,9 @@ footer{border-top:2px solid var(--accent);padding:50px clamp(20px,6vw,96px) 30px
     <li><a class="l" href="#matches">Matches</a></li>
     <li><a class="l" href="#history">History</a></li>
     <li><a class="l" href="#gallery">Gallery</a></li>
+    <li><a class="l" id="formation-nav-link" href="#formation" hidden>Formation</a></li>
     <li><a class="l" href="#contact">Contact</a></li>
+    <li><button class="admin-open-button" id="admin-open" type="button">Admin login</button></li>
   </ul>
 </header>
 
@@ -276,6 +321,15 @@ footer{border-top:2px solid var(--accent);padding:50px clamp(20px,6vw,96px) 30px
  <div class="cnt" id="pc" aria-live="polite"></div><div class="grid" id="sq" style="margin-top:14px"></div>
  <p style="color:var(--muted);margin-top:18px;font-size:14px">Player portraits and biographies will be added as the club provides them.</p>
 </div></section>
+<section class="sec alt" id="formation" hidden>
+ <div class="w">
+  <div class="sh"><div class="eyebrow">Tactics board</div><h2>Main 11 <em>formation.</em></h2><p>Lineups saved here are a local browser demo and are not official club announcements.</p></div>
+  <div class="formation-layout">
+   <div class="formation-board" id="public-formation" aria-label="Published football lineup"><p class="formation-public-status">No main 11 formation has been published yet.</p></div>
+   <aside class="formation-tools"><h3>CLUB LINEUP</h3><p>Demo changes are saved in this browser only. They are not shared with other visitors or devices.</p><button class="utility-button" id="download-formation" type="button" disabled>PREVIEW &amp; DOWNLOAD PNG</button><p class="formation-status" id="formation-status" aria-live="polite">Sign in to the demo admin panel to publish a starting 11.</p></aside>
+  </div>
+ </div>
+</section>
 <section class="sec alt" id="matches"><div class="w">
  <div class="sh rv"><div class="eyebrow">Fixtures &amp; Results</div><h2>Match <em>centre.</em></h2></div>
  <div class="mc">
@@ -331,6 +385,39 @@ footer{border-top:2px solid var(--accent);padding:50px clamp(20px,6vw,96px) 30px
  <nav aria-label="Social"><a href="https://www.instagram.com/ariyalur_united/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@Ariyalur_United" target="_blank" rel="noopener">YouTube</a><a href="mailto:ariyalurunited@gmail.com">Email</a></nav></div>
  <div class="cp"><span>© 2026 Ariyalur United Football Club. All Rights Reserved.</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="gallery-credits.html">Gallery credits</a></span></div></footer>
 <button class="top" id="top" type="button" aria-label="Back to top">↑</button>
+<div class="admin-modal" id="admin-modal" hidden>
+ <div class="admin-dialog" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+  <button class="admin-close" id="admin-close" type="button" aria-label="Close admin panel">×</button>
+  <div class="eyebrow">AUFC management</div><h2 class="admin-title" id="admin-title" tabindex="-1">Admin login</h2>
+  <form class="admin-login-form" id="admin-login-form">
+   <label for="admin-email">Admin email<input id="admin-email" name="email" type="email" autocomplete="username" required></label>
+   <label for="admin-password">Password<input id="admin-password" name="password" type="password" autocomplete="current-password" required></label>
+   <button class="btn p" type="submit">Sign in <span>→</span></button>
+  </form>
+  <div class="admin-dashboard" id="admin-dashboard" hidden>
+   <p class="admin-status" id="admin-status" aria-live="polite"></p>
+   <div class="admin-actions"><button class="utility-button" id="add-player" type="button">Add player</button><button class="utility-button" id="save-squad" type="button">Save squad</button><button class="utility-button" id="admin-logout" type="button">Sign out</button></div>
+   <div class="admin-table-wrap"><table class="admin-player-table"><thead><tr><th>Full name</th><th>Jersey name</th><th>Number</th><th>Positions (comma-separated)</th><th>Action</th></tr></thead><tbody id="admin-player-rows"></tbody></table></div>
+   <div class="admin-formation-editor">
+    <h3>Main 11 formation</h3>
+    <label class="formation-choice-label" for="formation-choice">Formation shape</label>
+    <select id="formation-choice"><option value="4-3-3">4-3-3</option><option value="4-4-2">4-4-2</option><option value="3-5-2">3-5-2</option></select>
+    <div class="formation-slots" id="formation-slots"></div>
+    <div class="admin-actions"><button class="utility-button" id="save-formation" type="button">Save main 11</button><button class="utility-button" id="preview-current-formation" type="button">Preview current selection</button><button class="utility-button" id="admin-download-formation" type="button" disabled>Preview saved lineup</button></div>
+    <p class="admin-status" id="formation-admin-status" aria-live="polite"></p>
+   </div>
+  </div>
+ </div>
+</div>
+<div class="admin-modal formation-preview-modal" id="formation-preview-modal" hidden>
+ <div class="admin-dialog formation-preview-dialog" role="dialog" aria-modal="true" aria-labelledby="formation-preview-title">
+  <button class="admin-close" id="formation-preview-close" type="button" aria-label="Close formation preview">×</button>
+  <div class="eyebrow">AUFC tactics board</div><h2 class="admin-title" id="formation-preview-title">Formation preview</h2>
+  <p class="form-note" id="formation-preview-note" aria-live="polite">Review player positions, names, and jersey numbers before downloading.</p>
+  <div class="formation-board formation-preview-board" id="formation-preview-board" aria-label="Formation image preview"></div>
+  <div class="admin-actions"><button class="utility-button" id="formation-preview-download" type="button">Download this PNG</button><button class="utility-button" id="formation-preview-done" type="button">Close preview</button></div>
+ </div>
+</div>
 <div class="md" id="pm" role="dialog" aria-modal="true" aria-label="Player profile" aria-hidden="true"><div class="pm" id="pmb"></div></div>
 <div class="md lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true"><button class="mb cl" data-x aria-label="Close photo viewer">×</button><button class="mb pv" type="button" aria-label="Previous photo">‹</button><button class="mb nx" type="button" aria-label="Next photo">›</button><figure><img alt="" id="li"><figcaption id="lc"></figcaption></figure></div>
 <script>
@@ -359,7 +446,7 @@ footer{border-top:2px solid var(--accent);padding:50px clamp(20px,6vw,96px) 30px
   }
   setMenuOpen(false);
   burger.addEventListener('click',function(){setMenuOpen(burger.getAttribute('aria-expanded')!=='true')});
-  menu.addEventListener('click',function(e){if(e.target.closest('a'))setMenuOpen(false)});
+  menu.addEventListener('click',function(e){if(e.target.closest('a, #admin-open'))setMenuOpen(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&burger.getAttribute('aria-expanded')==='true'){setMenuOpen(false);burger.focus()}});
   window.addEventListener('resize',function(){setMenuOpen(false)});
   if('IntersectionObserver' in window){
@@ -376,12 +463,22 @@ footer{border-top:2px solid var(--accent);padding:50px clamp(20px,6vw,96px) 30px
 (function(){
 var raw="10|Billu|CB,DMF;28|Hari|LWF,LMF,RWF;7|Vicky|RWF;11|Vashi|CMF;22|Ramana|LMF;19|Mithun|GK;30|Thiru|LWF,LWM;5|Sibi|CB,LB,RB,CDM,SS;21|Ash|LWF,LMF;12|Akash|RWF,AMF;23|Sivii|RB,RMF;6|Bharath|CMF;8|Yogesh|LB,LMF;20|Kavi|CF;66|Madhan|CB,RB;4|Bhava|CMF,DMF;29|Ajii|GK;25|Aadhi S|CB;1|Muhi|GK,CB;15|Dharan|LWF,CF,RWF;2|Ela|GK;9|Guru|LWF;13|Sanjay|CB,LB;18|Natarajan|CB;33|Udai|RMF,LMF;77|Dhanush|LW,RW;16|Afsal|RMF;14|Nithish|CM,LW,RW;3|Srini|CM,RW,CF;55|Vela|CM,DMF;41|Yuhun|LWF,CF,CMF;27|Samson|AMF,LM;53|Kavi|CF,RWF;88|Pravin|CB;47|Luya|DMF;26|Keerthi|CM;44|Hari|CMF,RWF";
 var fullNames={"1":"M. MUHILAN","2":"S. ELANCHEZHIYAN","3":"K. SRINIVASAN","4":"U. BHAVAGANESAR","5":"R SIBISARANATHAN","6":"K. BHARATH KUMAR","7":"V VIGNESHWARAN","8":"P.T. YOGESHWARAN","9":"S. GURU PRASATH","10":"R T BIRLA","11":"M S VASHISTAR","12":"S. AKASH","13":"A.B. SANJAY","14":"R.S. NITHISH","15":"K. YUTHISH DHARAN","16":"J. MOHAMAD AFSAL","18":"G. NATARAJAN","19":"S MITHUN","20":"S.S. KAVIBHARATHI","21":"R.S. ASHWATH","22":"S RAMANA","23":"P. SIVAKUMAR","25":"S. AADHITHYA VARMAN","26":"KEERTHI VARMAN","27":"P. DANIEL SAMSON","28":"E HARI KARAN","29":"V. RISHINTHAN","30":"THIRUMAVALAVAN","33":"R. UDAI KRISHNA","41":"J. YUHUN","44":"Harinath.M","47":"Luya Pravin","53":"K. KAVIYARASU","55":"ARUMUGAVELAN","66":"P. MADHAN KUMAR","77":"K. DHANUSH","88":"Pravin"};
-var G={GK:["GK"],DEF:["CB","LB","RB"],MID:["DMF","CDM","CMF","CM","LMF","RMF","AMF","LM","RM","LWM"],FWD:["LWF","RWF","CF","SS","LW","RW"]};
+var G={GK:["GK"],DEF:["CB","LB","RB","LWB","RWB"],MID:["DMF","CDM","CMF","CM","LMF","RMF","AMF","LM","RM","LWM"],FWD:["LWF","RWF","CF","SS","LW","RW"]};
 var P=raw.split(";").map(function(r){var a=r.split("|"),ps=a[2].split(",");
- return{n:+a[0],name:a[1],fullName:fullNames[a[0]]||a[1],ps:ps,g:Object.keys(G).filter(function(k){return ps.some(function(p){return G[k].indexOf(p)>-1})})}}).sort(function(a,b){return a.n-b.n});
+ return{id:"player-"+a[0],n:+a[0],name:a[1],fullName:fullNames[a[0]]||a[1],ps:ps,g:Object.keys(G).filter(function(k){return ps.some(function(p){return G[k].indexOf(p)>-1})})}}).sort(function(a,b){return a.n-b.n});
 document.getElementById('cnt').textContent=P.length;
 var f="ALL",q="",view=[],cur=0,$=function(i){return document.getElementById(i)};
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+window.aufcRoster={
+ getPlayers:function(){return P.map(function(p){return{id:p.id,full_name:p.fullName,jersey_name:p.name,jersey_number:p.n,positions:p.ps.join(", ")}})},
+ setPlayers:function(players){
+  P=players.map(function(player){var positions=String(player.positions).split(",").map(function(position){return position.trim().toUpperCase()}).filter(Boolean);
+   return{id:String(player.id),n:Number(player.jersey_number),name:String(player.jersey_name),fullName:String(player.full_name),ps:positions,g:Object.keys(G).filter(function(k){return positions.some(function(position){return G[k].indexOf(position)>-1})})}
+  }).sort(function(a,b){return a.n-b.n});
+  document.getElementById('cnt').textContent=P.length;
+  render();
+ }
+};
 function render(){
  view=P.filter(function(p){return(f==="ALL"||p.g.indexOf(f)>-1)&&(!q||p.name.toLowerCase().indexOf(q)>-1||p.fullName.toLowerCase().indexOf(q)>-1||String(p.n).indexOf(q)>-1)});
  $('pc').textContent=view.length+" player"+(view.length===1?"":"s");
@@ -441,5 +538,6 @@ tp.onclick=function(){scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'})};
 render();gr();
 })();
 </script>
+<script src="formation-admin.js"></script>
 </body>
 </html>

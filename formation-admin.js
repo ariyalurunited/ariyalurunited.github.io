@@ -7,6 +7,7 @@
   var modal = document.getElementById("admin-modal");
   var previewModal = document.getElementById("formation-preview-modal");
   var loginForm = document.getElementById("admin-login-form");
+  var adminTitle = document.getElementById("admin-title");
   var setupNote = document.getElementById("admin-setup-note");
   var dashboard = document.getElementById("admin-dashboard");
   var adminStatus = document.getElementById("admin-status");
@@ -32,6 +33,8 @@
   var previewShape = null;
   var isExampleLineup = false;
   var adminSquad = squad.slice();
+  var adminReturnFocus = null;
+  var previewReturnFocus = null;
 
   var layouts = {
     "4-3-3": [
@@ -55,6 +58,14 @@
   };
 
   function readEmbeddedSquad() {
+    if (window.aufcRoster && typeof window.aufcRoster.getPlayers === "function") {
+      return window.aufcRoster.getPlayers().map(function (player) {
+        return Object.assign({
+          image: "",
+          description: ""
+        }, player);
+      });
+    }
     return Array.prototype.map.call(document.querySelectorAll(".squad-grid .player-card"), function (card) {
       var number = Number(card.querySelector(".player-number").textContent);
       return {
@@ -117,6 +128,11 @@
   }
 
   function renderRoster(list) {
+    if (window.aufcRoster && typeof window.aufcRoster.setPlayers === "function") {
+      squad = sortSquad(list);
+      window.aufcRoster.setPlayers(squad);
+      return;
+    }
     var grid = document.querySelector(".squad-grid");
     if (!grid) return;
     var existingProfiles = new Map();
@@ -386,6 +402,7 @@
   function showDashboard() {
     isAdmin = true;
     setFormationVisibility(true);
+    adminTitle.textContent = "Squad & formation admin";
     loginForm.hidden = true;
     dashboard.hidden = false;
     setupNote.textContent = "DEMO MODE: This client-side login is not secure. Your edits are stored in this browser only.";
@@ -398,6 +415,7 @@
       "Illustrative sample lineup loaded. Choose players and save to replace it." :
       publishedLineup ? "Current browser-demo lineup loaded." : "Choose 11 different players, then save the starting lineup.");
     if (storageWarning) setStatus(adminStatus, storageWarning);
+    adminTitle.focus();
   }
 
   function readAdminRows() {
@@ -454,7 +472,7 @@
       renderAdminRows(adminSquad);
       renderRoster(squad);
       renderSlotControls(selectedIds);
-      if (isExampleLineup) publishLineup(publishedLineup);
+      if (publishedLineup) publishLineup(publishedLineup);
       setStatus(adminStatus, saveMessage("Squad updates"));
       setStatus(formationAdminStatus, savedToBrowser ?
         "Squad saved in this browser. Review the starting 11 if needed." :
@@ -522,6 +540,7 @@
       "Preview of your current selection. Save the main 11 to keep this lineup in the browser demo." :
       "Review the player positions, names, and jersey numbers before downloading.");
     previewModal.hidden = false;
+    previewReturnFocus = document.activeElement;
     document.body.style.overflow = "hidden";
     previewDownload.focus();
   }
@@ -568,10 +587,12 @@
   }
 
   document.getElementById("admin-open").addEventListener("click", function () {
+    adminReturnFocus = document.activeElement;
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     if (isAdmin) showDashboard();
     else {
+      adminTitle.textContent = "Admin login";
       loginForm.hidden = false;
       dashboard.hidden = true;
       document.getElementById("admin-email").focus();
@@ -581,10 +602,12 @@
   function closeModal() {
     modal.hidden = true;
     document.body.style.overflow = "";
+    if (adminReturnFocus && adminReturnFocus.isConnected) adminReturnFocus.focus();
   }
   function closePreview() {
     previewModal.hidden = true;
     document.body.style.overflow = modal.hidden ? "" : "hidden";
+    if (previewReturnFocus && previewReturnFocus.isConnected) previewReturnFocus.focus();
   }
   document.getElementById("admin-close").addEventListener("click", closeModal);
   document.getElementById("formation-preview-close").addEventListener("click", closePreview);
@@ -596,9 +619,31 @@
     if (event.target === previewModal) closePreview();
   });
   document.addEventListener("keydown", function (event) {
-    if (event.key !== "Escape") return;
-    if (!previewModal.hidden) closePreview();
-    else if (!modal.hidden) closeModal();
+    if (event.key === "Escape") {
+      if (!previewModal.hidden) closePreview();
+      else if (!modal.hidden) closeModal();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    var activeModal = !previewModal.hidden ? previewModal : !modal.hidden ? modal : null;
+    if (!activeModal) return;
+    var focusable = Array.prototype.filter.call(
+      activeModal.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'),
+      function (element) { return element.getClientRects().length > 0; }
+    );
+    if (!focusable.length) return;
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    if (focusable.indexOf(document.activeElement) === -1) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    } else if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   });
 
   loginForm.addEventListener("submit", function (event) {
@@ -614,7 +659,7 @@
   });
 
   document.getElementById("add-player").addEventListener("click", function () {
-    var next = adminSquad.slice();
+    var next = readAdminRows();
     next.push({
       id: "demo-player-" + Date.now() + "-" + nextPlayerId++,
       full_name: "",
@@ -633,10 +678,12 @@
   document.getElementById("admin-logout").addEventListener("click", function () {
     isAdmin = false;
     setFormationVisibility(false);
+    adminTitle.textContent = "Admin login";
     loginForm.reset();
     loginForm.hidden = false;
     dashboard.hidden = true;
     setStatus(setupNote, "Demo signed out. Demo credentials: admin@aufc.local · aufc-demo. This is not secure authentication.");
+    document.getElementById("admin-email").focus();
   });
   shapeSelect.addEventListener("change", function () {
     var selected = currentSlotIds();

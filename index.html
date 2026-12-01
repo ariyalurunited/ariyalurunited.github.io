@@ -357,11 +357,8 @@ footer{background:#040914;border-color:rgba(121,184,245,.2);color:#aebdd2}
 .community-options a:hover .community-arrow{transform:translate(2px,-2px)}
 .logo{margin-left:0;color:inherit;text-decoration:none}
 .logo::after{display:none}
-.nav-links a[href="#squad"].is-active{padding:8px 14px;border:1px solid var(--gold);border-radius:999px;background:linear-gradient(110deg,rgba(146,32,68,.72),rgba(22,67,116,.88));color:#fff;box-shadow:0 0 0 3px rgba(224,189,98,.12),0 0 20px rgba(224,189,98,.2)}
-.nav-links a[href="#squad"].is-active::after{right:14px;left:14px;bottom:2px;background:var(--gold)}
 #squad[hidden]{display:none!important}
 #squad{scroll-margin-top:90px}
-body.squad-view>header,body.squad-view>section:not(#squad),body.squad-view>.club-stats,body.squad-view>.banner,body.squad-view>footer,body.squad-view>.back-to-top{display:none!important}
 .logo-transition{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(circle at center,rgba(18,45,79,.98),rgba(4,9,20,.99) 68%);opacity:0;pointer-events:none;transition:opacity .24s ease}
 .logo-transition.is-active{opacity:1;pointer-events:auto}
 .logo-transition img{width:min(38vw,190px);height:auto;filter:drop-shadow(0 0 24px rgba(224,189,98,.3));transform:scale(.62) rotate(-18deg);opacity:.2}
@@ -390,8 +387,7 @@ html.nav-transitioning{scroll-behavior:auto}
 <div class="nav-links" id="primary-navigation">
 <a href="#home">HOME</a>
 <a href="#about">ABOUT</a>
-<a href="#squad" id="squad-nav-link">SQUAD</a>
-<a href="#formation" id="formation-nav-link" hidden>FORMATION</a>
+<a href="#squad">SQUAD</a>
 <a href="#matches">MATCHES</a>
 <a href="#gallery">GALLERY</a>
 <a href="#contact">CONTACT</a>
@@ -406,6 +402,7 @@ html.nav-transitioning{scroll-behavior:auto}
 <p class="motto">One Club. One Community. One United Spirit - SINCE 2021.</p>
 <p>More than a football club. A community united by passion.</p>
 <a class="btn" href="#about">DISCOVER OUR CLUB →</a>
+<a class="btn" href="#squad">MEET THE SQUAD →</a>
 </div>
 <div class="hero-crest" aria-hidden="true">
 <img src="aufc-logo.png" alt="">
@@ -432,8 +429,8 @@ html.nav-transitioning{scroll-behavior:auto}
 </section>
 
 
-<section id="squad" hidden>
-  <span class="section-kicker">THE PLAYERS</span>
+<section id="squad" class="squad">
+  <span class="section-kicker">THE SQUAD</span>
   <h2 class="heading">AUFC PLAYER SQUAD</h2>
   <p class="sub">Player names, jersey details, and positions from the AUFC player list.</p>
   <div class="filter-row" role="group" aria-label="Filter squad by position">
@@ -603,23 +600,18 @@ html.nav-transitioning{scroll-behavior:auto}
     </a>
 
     <a class="gallery-card" data-category="team" href="IMG_2632.JPG" data-caption="Ariyalur United team huddle">
-      <img src="IMG_2632.JPG" alt="Ariyalur United players gathered for a team huddle" loading="lazy">
+      <img src="IMG_2632.JPG" alt="Ariyalur United squad gathered for a team huddle" loading="lazy">
       <h3>Team Huddle</h3>
     </a>
 
     <a class="gallery-card" data-category="team" href="IMG_2701.JPG" data-caption="AUFC team moment on the pitch">
-      <img src="IMG_2701.JPG" alt="Ariyalur United players on the pitch" loading="lazy">
+      <img src="IMG_2701.JPG" alt="Ariyalur United squad on the pitch" loading="lazy">
       <h3>On the Pitch</h3>
     </a>
 
-    <a class="gallery-card" data-category="team celebration" data-year="2024" href="images/IMG_20240928_142240.jpg" data-caption="AUFC players with their medals">
-      <img src="images/IMG_20240928_142240.jpg" alt="Ariyalur United players celebrating with medals" loading="lazy">
+    <a class="gallery-card" data-category="team celebration" data-year="2024" href="images/IMG_20240928_142240.jpg" data-caption="AUFC squad with their medals">
+      <img src="images/IMG_20240928_142240.jpg" alt="Ariyalur United squad celebrating with medals" loading="lazy">
       <h3>Team Celebrations</h3>
-    </a>
-
-    <a class="gallery-card" data-category="team" data-year="2025" href="IMG_20250114_200444268.jpg" data-caption="Ariyalur United player portrait">
-      <img src="IMG_20250114_200444268.jpg" alt="Ariyalur United player in club kit" loading="lazy">
-      <h3>Player Portrait</h3>
     </a>
   </div>
 </section>
@@ -720,6 +712,7 @@ html.nav-transitioning{scroll-behavior:auto}
     <button class="admin-close" id="admin-close" type="button" aria-label="Close admin panel">&times;</button>
     <span class="section-kicker">AUFC MANAGEMENT</span>
     <h2 class="heading" id="admin-title">ADMIN LOGIN</h2>
+    <p class="form-note" id="admin-setup-note" aria-live="polite">Demo credentials: admin@aufc.local / aufc-demo. This is not secure authentication.</p>
     <form class="admin-login-form" id="admin-login-form">
       <label for="admin-email">Admin email<input id="admin-email" name="email" type="email" autocomplete="username" required></label>
       <label for="admin-password">Password<input id="admin-password" name="password" type="password" autocomplete="current-password" required></label>
@@ -788,8 +781,6 @@ var siteNav = document.querySelector("nav");
 var menuToggle = document.getElementById("menu-toggle");
 var primaryNavigation = document.getElementById("primary-navigation");
 var heroCrest = document.querySelector(".hero-crest");
-var squadSection = document.getElementById("squad");
-var squadNavLink = document.getElementById("squad-nav-link");
 var logoTransition = document.getElementById("logo-transition");
 var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 var navigationInProgress = false;
@@ -826,28 +817,6 @@ window.addEventListener("resize", function() {
   if (window.innerWidth > 650) setMobileMenuOpen(false);
 });
 
-function updateSquadVisibility(targetId) {
-  var isSquadSelected = targetId === "squad";
-  squadSection.hidden = !isSquadSelected;
-  document.body.classList.toggle("squad-view", isSquadSelected);
-  squadNavLink.classList.toggle("is-active", isSquadSelected);
-  if (isSquadSelected) squadNavLink.setAttribute("aria-current", "page");
-  else squadNavLink.removeAttribute("aria-current");
-}
-
-function showHashTarget() {
-  var targetId = window.location.hash.slice(1);
-  updateSquadVisibility(targetId);
-  if (targetId === "squad") {
-    window.requestAnimationFrame(function() {
-      squadSection.scrollIntoView({ behavior: "auto", block: "start" });
-    });
-  }
-}
-
-showHashTarget();
-window.addEventListener("hashchange", showHashTarget);
-
 siteNav.querySelectorAll('a[href^="#"]').forEach(function(link) {
   link.addEventListener("click", function(event) {
     var targetId = link.getAttribute("href").slice(1);
@@ -858,7 +827,6 @@ siteNav.querySelectorAll('a[href^="#"]').forEach(function(link) {
     setMobileMenuOpen(false);
 
     function navigateToTarget() {
-      updateSquadVisibility(targetId);
       if (window.location.hash !== "#" + targetId) window.location.hash = targetId;
       document.getElementById(targetId).scrollIntoView({ behavior: "auto", block: "start" });
     }

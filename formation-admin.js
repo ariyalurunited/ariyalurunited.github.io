@@ -27,11 +27,11 @@
   var storageAvailable = true;
   var storageWarning = "";
   var nextPlayerId = 1;
-  var players = readEmbeddedPlayers();
+  var squad = readEmbeddedSquad();
   var publishedLineup = null;
   var previewShape = null;
   var isExampleLineup = false;
-  var adminPlayers = players.slice();
+  var adminSquad = squad.slice();
 
   var layouts = {
     "4-3-3": [
@@ -54,7 +54,7 @@
     ]
   };
 
-  function readEmbeddedPlayers() {
+  function readEmbeddedSquad() {
     return Array.prototype.map.call(document.querySelectorAll(".squad-grid .player-card"), function (card) {
       var number = Number(card.querySelector(".player-number").textContent);
       return {
@@ -84,20 +84,21 @@
       var stored = window.localStorage.getItem(storageKey);
       if (!stored) return;
       var state = JSON.parse(stored);
-      if (!state || !Array.isArray(state.players) || !state.players.every(validPlayer)) {
+      var savedSquad = state && (Array.isArray(state.squad) ? state.squad : state.players);
+      if (!Array.isArray(savedSquad) || !savedSquad.every(validPlayer)) {
         throw new Error("Saved demo data has an invalid format.");
       }
-      players = sortPlayers(state.players);
+      squad = sortSquad(savedSquad);
       publishedLineup = state.lineup || null;
       isExampleLineup = state.isExampleLineup === true;
-      adminPlayers = players.slice();
+      adminSquad = squad.slice();
     } catch (error) {
       storageAvailable = false;
       storageWarning = "Could not read the previous browser demo data: " + error.message;
     }
   }
 
-  function sortPlayers(list) {
+  function sortSquad(list) {
     return list.slice().sort(function (a, b) {
       return Number(a.jersey_number) - Number(b.jersey_number);
     });
@@ -126,7 +127,7 @@
         description: card.dataset.playerDescription || ""
       });
     });
-    players = sortPlayers(list).map(function (player) {
+    squad = sortSquad(list).map(function (player) {
       var existingProfile = existingProfiles.get(String(player.jersey_number)) || {};
       return Object.assign({}, player, {
         image: player.image || existingProfile.image,
@@ -134,7 +135,7 @@
       });
     });
     grid.replaceChildren();
-    players.forEach(function (player) {
+    squad.forEach(function (player) {
       var card = document.createElement("article");
       card.className = "player-card reveal is-visible";
       card.dataset.role = rolesForPositions(player.positions);
@@ -162,11 +163,11 @@
     if (element) element.textContent = message;
   }
 
-  function persistState(nextPlayers, nextLineup, exampleLineup) {
+  function persistState(nextSquad, nextLineup, exampleLineup) {
     try {
       window.localStorage.setItem(storageKey, JSON.stringify({
         version: 1,
-        players: nextPlayers,
+        squad: nextSquad,
         lineup: nextLineup,
         isExampleLineup: exampleLineup === true
       }));
@@ -198,7 +199,7 @@
       showEmptyFormation(target, "The saved lineup has invalid formation data. Review it in the demo admin panel.");
       return false;
     }
-    var playerById = new Map(players.map(function (player) { return [String(player.id), player]; }));
+    var playerById = new Map(squad.map(function (player) { return [String(player.id), player]; }));
     var selected = ids.map(function (id) { return playerById.get(String(id)); });
     if (selected.length !== 11 || selected.some(function (player) { return !player; })) {
       showEmptyFormation(target, "The saved lineup is incomplete. Choose and save all 11 players in the demo admin panel.");
@@ -271,7 +272,7 @@
 
   function setFormationVisibility(isVisible) {
     formationSection.hidden = !isVisible;
-    formationNavLink.hidden = !isVisible;
+    if (formationNavLink) formationNavLink.hidden = !isVisible;
     if (isVisible) formationSection.classList.add("is-visible");
   }
 
@@ -299,7 +300,7 @@
   }
 
   function makeExampleLineup(list) {
-    var firstEleven = sortPlayers(list).slice(0, 11);
+    var firstEleven = sortSquad(list).slice(0, 11);
     if (firstEleven.length !== 11) return null;
     return {
       shape: "4-3-3",
@@ -313,7 +314,7 @@
     empty.value = "";
     empty.textContent = "Select a player";
     select.appendChild(empty);
-    sortPlayers(adminPlayers).forEach(function (player) {
+    sortSquad(adminSquad).forEach(function (player) {
       var option = document.createElement("option");
       option.value = player.id;
       option.textContent = "#" + player.jersey_number + " · " + player.jersey_name;
@@ -388,8 +389,8 @@
     loginForm.hidden = true;
     dashboard.hidden = false;
     setupNote.textContent = "DEMO MODE: This client-side login is not secure. Your edits are stored in this browser only.";
-    adminPlayers = players.slice();
-    renderAdminRows(adminPlayers);
+    adminSquad = squad.slice();
+    renderAdminRows(adminSquad);
     shapeSelect.value = publishedLineup && layouts[publishedLineup.shape] ? publishedLineup.shape : "4-3-3";
     renderSlotControls(publishedLineup && Array.isArray(publishedLineup.slot_player_ids) ? publishedLineup.slot_player_ids : []);
     setStatus(adminStatus, "Demo admin session. Changes are not shared with other visitors or devices.");
@@ -417,7 +418,7 @@
     });
   }
 
-  function validatePlayers(list) {
+  function validateSquad(list) {
     if (!list.length) throw new Error("The squad cannot be empty.");
     var numbers = new Set();
     list.forEach(function (player) {
@@ -433,10 +434,10 @@
   function saveSquad() {
     setStatus(adminStatus, "Saving demo squad changes…");
     try {
-      var nextPlayers = sortPlayers(readAdminRows());
-      validatePlayers(nextPlayers);
-      var nextIds = new Set(nextPlayers.map(function (player) { return player.id; }));
-      var deletedIds = players.filter(function (player) { return !nextIds.has(player.id); }).map(function (player) {
+      var nextSquad = sortSquad(readAdminRows());
+      validateSquad(nextSquad);
+      var nextIds = new Set(nextSquad.map(function (player) { return player.id; }));
+      var deletedIds = squad.filter(function (player) { return !nextIds.has(player.id); }).map(function (player) {
         return player.id;
       });
       if (!isExampleLineup && publishedLineup && Array.isArray(publishedLineup.slot_player_ids) &&
@@ -445,13 +446,13 @@
       }
 
       var selectedIds = currentSlotIds();
-      var nextLineup = isExampleLineup ? makeExampleLineup(nextPlayers) : publishedLineup;
-      var savedToBrowser = persistState(nextPlayers, nextLineup, isExampleLineup);
-      players = nextPlayers;
+      var nextLineup = isExampleLineup ? makeExampleLineup(nextSquad) : publishedLineup;
+      var savedToBrowser = persistState(nextSquad, nextLineup, isExampleLineup);
+      squad = nextSquad;
       publishedLineup = nextLineup;
-      adminPlayers = players.slice();
-      renderAdminRows(adminPlayers);
-      renderRoster(players);
+      adminSquad = squad.slice();
+      renderAdminRows(adminSquad);
+      renderRoster(squad);
       renderSlotControls(selectedIds);
       if (isExampleLineup) publishLineup(publishedLineup);
       setStatus(adminStatus, saveMessage("Squad updates"));
@@ -468,16 +469,16 @@
     try {
       var ids = currentSlotIds();
       if (ids.length !== 11 || ids.some(function (id) { return !id; })) {
-        throw new Error("Select a squad player for each of the 11 positions.");
+        throw new Error("Select a player for each of the 11 positions.");
       }
       if (new Set(ids).size !== 11) throw new Error("Each starting position needs a different player.");
-      var selectedPlayers = new Set(players.map(function (player) { return String(player.id); }));
-      if (ids.some(function (id) { return !selectedPlayers.has(String(id)); })) {
+      var selectedSquad = new Set(squad.map(function (player) { return String(player.id); }));
+      if (ids.some(function (id) { return !selectedSquad.has(String(id)); })) {
         throw new Error("Save squad changes before assigning new players to the lineup.");
       }
 
       var lineup = { shape: shapeSelect.value, slot_player_ids: ids };
-      var savedToBrowser = persistState(players, lineup, false);
+      var savedToBrowser = persistState(squad, lineup, false);
       publishedLineup = lineup;
       isExampleLineup = false;
       var valid = drawLineup(publicFormation, lineup.shape, ids);
@@ -506,8 +507,8 @@
       setStatus(statusElement, "Each starting position needs a different player.");
       return;
     }
-    var availablePlayers = new Set(players.map(function (player) { return String(player.id); }));
-    if (ids.some(function (id) { return !availablePlayers.has(String(id)); })) {
+    var availableSquad = new Set(squad.map(function (player) { return String(player.id); }));
+    if (ids.some(function (id) { return !availableSquad.has(String(id)); })) {
       setStatus(statusElement, "Save squad changes before previewing newly added players.");
       return;
     }
@@ -613,7 +614,7 @@
   });
 
   document.getElementById("add-player").addEventListener("click", function () {
-    var next = adminPlayers.slice();
+    var next = adminSquad.slice();
     next.push({
       id: "demo-player-" + Date.now() + "-" + nextPlayerId++,
       full_name: "",
@@ -666,10 +667,10 @@
 
   restoreDemoState();
   if (!publishedLineup) {
-    publishedLineup = makeExampleLineup(players);
+    publishedLineup = makeExampleLineup(squad);
     isExampleLineup = Boolean(publishedLineup);
   }
-  if (localStorageHasState()) renderRoster(players);
+  if (localStorageHasState()) renderRoster(squad);
   publishLineup(publishedLineup);
   if (storageWarning) setStatus(formationStatus, storageWarning);
 

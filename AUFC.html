@@ -57,10 +57,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
    radial-gradient(60% 50% at 50% 0%,rgba(255,244,214,.18),transparent 70%),
    radial-gradient(90% 70% at 50% 45%,rgba(10,10,11,.35),rgba(10,10,11,.92) 85%),
    linear-gradient(180deg,rgba(10,10,11,.55),rgba(10,10,11,.2) 40%,var(--bg))}
-.beam{position:absolute;top:-10%;width:34%;height:80%;z-index:-1;opacity:.5;mix-blend-mode:screen;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,240,200,.16),transparent 75%);filter:blur(18px);animation:sway 9s ease-in-out infinite alternate}
+.beam{position:absolute;top:-10%;width:34%;height:80%;z-index:-1;opacity:.18;mix-blend-mode:screen;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,240,200,.16),transparent 75%);filter:blur(24px);animation:sway 26s ease-in-out infinite alternate}
 .beam.a{left:6%;clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);transform-origin:50% 0;--r:6deg}
-.beam.b{right:6%;clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);transform-origin:50% 0;--r:-6deg;animation-delay:-4s}
+.beam.b{right:6%;clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);transform-origin:50% 0;--r:-6deg;animation-delay:-13s}
 @keyframes sway{from{transform:rotate(calc(var(--r)*-1))}to{transform:rotate(var(--r))}}
 
 /* decorative lines */

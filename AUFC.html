@@ -58,11 +58,11 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
    radial-gradient(60% 50% at 50% 0%,rgba(255,244,214,.18),transparent 70%),
    radial-gradient(90% 70% at 50% 45%,rgba(10,10,11,.35),rgba(10,10,11,.92) 85%),
    linear-gradient(180deg,rgba(10,10,11,.55),rgba(10,10,11,.2) 40%,var(--bg))}
-.beam{position:absolute;top:-10%;width:34%;height:80%;z-index:-1;opacity:.18;mix-blend-mode:screen;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,240,200,.16),transparent 75%);filter:blur(24px);animation:sway 36s ease-in-out infinite alternate}
-.beam.a{left:6%;clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);transform-origin:50% 0;--r:6deg}
-.beam.b{right:6%;clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);transform-origin:50% 0;--r:-6deg;animation-delay:-18s}
-@keyframes sway{from{transform:rotate(calc(var(--r)*-1))}to{transform:rotate(var(--r))}}
+.beam{position:absolute;top:-10%;width:34%;height:80%;z-index:-1;opacity:.32;mix-blend-mode:screen;pointer-events:none;will-change:transform;
+  background:linear-gradient(180deg,rgba(255,240,200,.34),rgba(255,240,200,.12) 42%,transparent 85%);filter:blur(20px);animation:sway 10s ease-in-out infinite alternate}
+.beam.a{left:6%;clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);transform-origin:50% 0;--r:7deg}
+.beam.b{right:6%;clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);transform-origin:50% 0;--r:-7deg;animation-delay:-14s}
+@keyframes sway{from{transform:translate3d(-9vw,0,0) rotate(calc(var(--r)*-1))}to{transform:translate3d(9vw,0,0) rotate(var(--r))}}
 
 /* decorative lines */
 .rule{position:absolute;background:linear-gradient(90deg,transparent,var(--accent),transparent);height:1px;left:0;right:0;transform:scaleX(0);animation:draw 1.8s .6s cubic-bezier(.2,.7,.2,1) forwards;opacity:.8}
@@ -442,7 +442,7 @@ footer{border-top:2px solid var(--accent);padding:50px clamp(20px,6vw,96px) 30px
   onScroll();
   var heroImage=document.querySelector('.bg i');
   if(!reduce&&heroImage){
-    var heroPhotos=['IMG_2701.JPG','IMG_2632.JPG','IMG_1083.jpg','images/623807990_18110661346643276_5860102607798465073_n.webp','images/IMG_20250628_075204_606.jpg','images/20250531_182441.jpg'];
+    var heroPhotos=['IMG_7980.JPG','IMG_2632.JPG','IMG_2636.jpg','images/623807990_18110661346643276_5860102607798465073_n.webp','images/IMG_20250628_075204_606.jpg','images/20250531_182441.jpg'];
     var photoIndex=0,lastPhoto='IMG_2701.JPG';
     function shuffleHeroPhotos(){
       for(var i=heroPhotos.length-1;i>0;i--){
